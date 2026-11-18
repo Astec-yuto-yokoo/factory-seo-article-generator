@@ -229,6 +229,9 @@ const App: React.FC = () => {
     plainText: string;
   } | null>(restoredSession ? restoredSession.generatedArticle : null);
   const [showArticleWriter, setShowArticleWriter] = useState(false);
+  // ArticleWriterを「編集再開」として開いたかどうか。
+  // false（新規執筆）の場合は generatedArticle が残っていても自動生成を実行する
+  const [writerResumeMode, setWriterResumeMode] = useState(false);
   const [writingMode, setWritingMode] = useState<"v1" | "v2" | "v3">(
     restoredSession ? restoredSession.writingMode : "v1"
   );
@@ -1021,6 +1024,7 @@ const App: React.FC = () => {
         // ArticleWriterを自動モードで開く
         setWritingMode("v3");
         setAutoArticleWriter(true);
+        setWriterResumeMode(false);
         setShowArticleWriter(true);
 
         // 記事生成、最終校閲、自動修正はArticleWriterコンポーネント内で処理される
@@ -2059,6 +2063,7 @@ const App: React.FC = () => {
                     onOutlineUpdate={(updatedOutline) => setOutlineV2(updatedOutline)}
                     onStartWritingV1={() => {
                       setWritingMode("v1");
+                      setWriterResumeMode(false);
                       setShowArticleWriter(true);
                     }}
                     // Ver.2ボタンは非表示
@@ -2068,6 +2073,7 @@ const App: React.FC = () => {
                     // }}
                     onStartWritingV3={() => {
                       setWritingMode("v3");
+                      setWriterResumeMode(false);
                       setShowArticleWriter(true);
                     }}
                     availableMaterials={availableMaterials}
@@ -2109,6 +2115,7 @@ const App: React.FC = () => {
                 onEditClick={() => {
                   // 編集を再開するためArticleWriterを開く
                   if (outline || outlineV2) {
+                    setWriterResumeMode(true);
                     setShowArticleWriter(true);
                   }
                 }}
@@ -2179,13 +2186,15 @@ const App: React.FC = () => {
             testMode={false} // テストモード強制無効化
             revisionTestMode={false} // 修正サービステストモード無効化
             isAutoMode={autoArticleWriter} // フル自動モードフラグ
-            skipAutoGenerate={showArticleWriter && generatedArticle !== null} // 編集再開時は自動生成をスキップ
+            skipAutoGenerate={writerResumeMode && generatedArticle !== null} // 編集再開時のみ自動生成をスキップ（新規執筆時は前回記事が残っていても実行する）
+            initialArticle={writerResumeMode ? generatedArticle : null}
             referenceMaterialContext={refMaterialContext || undefined}
             onOpenImageAgent={openImageAgentInIframe}
             onClose={() => {
               setShowArticleWriter(false);
               setShowWriterDirectly(false);
               setAutoArticleWriter(false);
+              setWriterResumeMode(false);
             }}
             onArticleGenerated={(article) => {
               setGeneratedArticle(article);
