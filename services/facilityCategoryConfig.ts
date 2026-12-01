@@ -1,3 +1,4 @@
+import { getBrandStrengthForArticle } from "./companyMasterData";
 /**
  * 施設カテゴリ設定（factory専用）
  *
@@ -58,8 +59,11 @@ export interface FacilityCategory {
   activeColorClass: string;
 }
 
+// No.1表記は companyMasterData.ts の BRAND_CLAIMS に根拠注記が登録されている場合のみ
+const BRAND_STRENGTH = getBrandStrengthForArticle();
+
 const COMMON_STRENGTHS = [
-  "遮熱塗料シェアNo.1の塗料メーカー（直接施工はせず、全国約3,700社の認定施工店を紹介）",
+  BRAND_STRENGTH.makerLabel + "（直接施工はせず、全国約3,700社の認定施工店を紹介）",
   "年間3,000棟以上の採用実績",
   "塗装・板金・防水・雨漏り・塗床の一括対応",
   "調査報告書・見積書・稟議（決裁）資料の作成サポート",
@@ -403,7 +407,7 @@ ${bulletList(COMMON_FORBIDDEN.concat(cat.weakOrForbidden))}
 自社サービス訴求H2内の自然な文脈で、業種別サービスページへリンクする:
 <a href="${cat.servicePageUrl}" target="_blank" rel="noopener">${cat.shortLabel}の修繕・改修工事について詳しく見る</a>
 ■ まとめのOK例（カテゴリ版）
-「アステックペイントは、遮熱塗料シェアNo.1の塗料メーカーとして、全国の${cat.shortLabel}を含む施工実績が豊富な認定施工店と連携し、建物ごとに最適な塗料選定と工事をご提案しています。小さなお悩みでもお気軽にご相談ください。」`;
+「アステックペイントは、${BRAND_STRENGTH.makerLabel}として、全国の${cat.shortLabel}を含む施工実績が豊富な認定施工店と連携し、建物ごとに最適な塗料選定と工事をご提案しています。小さなお悩みでもお気軽にご相談ください。」`;
 }
 
 /**

@@ -44,6 +44,8 @@ export type AgentType =
   | 'citation-verification' // 出典正確性検証（MoA）
   | 'technical'          // 技術仕様確認
   | 'legal'              // 法令・規制チェック
+  | 'claim-verification' // 主張単位ファクト検証（抽出→Web検索で個別検証）
+  | 'deterministic-lint' // コードによる機械チェック（本文と表の数値・古い年度・出典ラベルとリンク先）
   | 'integration';       // 最終統合
 
 export type IssueType = 
@@ -100,6 +102,7 @@ export interface IntegrationResult {
     total: number;              // 100点満点
   };
   recommendation: 'publish' | 'revise' | 'reject';
+  blockingReasons?: string[];   // 点数に関係なく不合格にした理由（重大な問題・ファクト検証未完了）
   detailedReport: string;
   sourceInsertions?: SourceInsertion[];  // 構造化された出典挿入データ
 }
