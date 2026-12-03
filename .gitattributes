@@ -1,0 +1,4 @@
+# Windows のバッチファイルは CRLF で取り出す。
+# LF のままだと、日本語を含む .bat を cmd.exe が行の途中から読み誤ることがある。
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -2,6 +2,8 @@
 chcp 65001 >nul 2>&1
 title SEO Content Generator - factory 停止
 
+REM このファイルと start.bat は .gitattributes で CRLF に固定している
+
 echo ========================================
 echo   SEO Content Generator を停止します
 echo ========================================

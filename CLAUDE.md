@@ -20,6 +20,8 @@ npm run build
 curl http://localhost:3002/api/health
 ```
 
+Windows 用の `start.bat` / `stop.bat` は `.gitattributes`（`*.bat text eol=crlf`）で CRLF に固定している。LF のままだと、日本語を含む .bat を cmd.exe が読み誤ることがあるため、この設定を削除しない。コメントは `::` ではなく `REM` で書く。
+
 # 技術スタック
 
 | カテゴリ | 技術 |

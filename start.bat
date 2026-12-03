@@ -7,7 +7,7 @@ echo   SEO Content Generator を起動します
 echo ========================================
 echo.
 
-:: 既存プロセスの確認と終了
+REM 既存プロセスの確認と終了
 echo 既存のプロセスを確認中...
 for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":5178 " ^| findstr "LISTENING"') do (
     echo ポート5178が使用中です。終了します...
@@ -23,20 +23,20 @@ for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":5179 " ^| findstr "LISTENIN
 )
 timeout /t 2 /nobreak >nul
 
-:: スクレイピングサーバーを起動
+REM スクレイピングサーバーを起動
 echo スクレイピングサーバーを起動中...
 start "scraping-server" /min cmd /c "cd /d %~dp0server && node scraping-server.js"
 timeout /t 3 /nobreak >nul
 
-:: メインアプリケーションを起動
+REM メインアプリケーションを起動
 echo メインアプリケーションを起動中...
 start "main-app" /min cmd /c "cd /d %~dp0 && npm run dev"
 
-:: 画像生成エージェントを起動
+REM 画像生成エージェントを起動
 echo 画像生成エージェントを起動中...
 start "image-agent" /min cmd /c "cd /d %~dp0ai-article-imager-for-wordpress && npm run dev"
 
-:: 起動完了メッセージ
+REM 起動完了メッセージ
 echo.
 echo ========================================
 echo   起動完了！
