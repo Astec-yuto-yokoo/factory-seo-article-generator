@@ -12,7 +12,12 @@ export default defineConfig(({ mode }) => {
       plugins: [react()],
       server: {
         port: 5179, // 画像生成エージェント専用ポート（factory用）
-        host: true,
+        // 5179が使用中なら別ポートへ逃げずに起動エラーにする。
+        // 逃げるとメインアプリのボタン（5179固定）が別プロセスを開いて404になるため。
+        strictPort: true,
+        // メインアプリと同じく127.0.0.1に限定する。host: true（全アドレス）だと、
+        // 別プロセスが127.0.0.1:5179を使っていても衝突せずに起動してしまい、strictPortが効かない。
+        host: "127.0.0.1",
         fs: {
           strict: false
         }

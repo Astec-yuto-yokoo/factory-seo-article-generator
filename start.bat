@@ -34,7 +34,8 @@ start "main-app" /min cmd /c "cd /d %~dp0 && npm run dev"
 
 REM 画像生成エージェントを起動
 echo 画像生成エージェントを起動中...
-start "image-agent" /min cmd /c "cd /d %~dp0ai-article-imager-for-wordpress && npm run dev"
+REM 5179が使用中だと起動エラーで止まる。エラー文が消えないよう、失敗時はウィンドウを残す
+start "image-agent" /min cmd /c "cd /d %~dp0ai-article-imager-for-wordpress && npm run dev || pause"
 
 REM 起動完了メッセージ
 echo.

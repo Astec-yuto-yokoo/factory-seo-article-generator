@@ -86,6 +86,8 @@ factory-seo-article-generator/
 | 3002 | スクレイピングサーバー（Puppeteer + SearchAPI） |
 | 5179 | 画像生成エージェント |
 
+5178・5179 は `host: "127.0.0.1"` + `strictPort: true`。使用中なら別ポートへ移らず起動エラーになる（移るとボタンが5179の別プロセスを開いて404になる）。エラー時は `netstat -ano | findstr :5179`（Mac は `lsof -i :5179`）で使用中のプロセスを確認する。
+
 ## コーディング
 
 **Optional Chaining（`?.`）禁止** — Claude Code クラッシュの原因になる。段階的 null チェックに置き換える。
